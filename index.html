@@ -1,52 +1,154 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Happy Valentine 💖</title>
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-body {
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
-    font-family: Arial;
-    text-align: center;
-    animation: fadeIn 2s;
-    padding: 20px;
+
+/* Premium Animated Background */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(-45deg, #ff4e8a, #ff758c, #ff7eb3, #ff9a9e);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow-x:hidden;
 }
 
-@keyframes fadeIn {
-    from {opacity: 0;}
-    to {opacity: 1;}
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
 
-.photo {
-    width: 320px;
-    max-width: 90%;
-    border-radius: 20px;
-    margin: 30px auto;
-    display: block;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+/* First Page */
+#proposal{
+    margin-top:120px;
 }
 
-.quote {
-    color: white;
-    font-size: 22px;
-    margin: 20px;
+h1{
+    color:white;
+    font-size:28px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.3);
 }
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.yes{
+    background:green;
+    color:white;
+}
+
+.no{
+    background:red;
+    color:white;
+}
+
+/* Love Section */
+#lovePage{
+    display:none;
+    padding:40px 20px;
+}
+
+.photo{
+    width:320px;
+    max-width:90%;
+    border-radius:20px;
+    margin:25px auto;
+    display:block;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.text{
+    color:white;
+    font-size:20px;
+    margin:12px 0;
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.8s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>💖 Happy Valentine’s Day 💖</h1>
+<!-- Proposal Page -->
+<div id="proposal">
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+    <button class="yes" onclick="showLove()">Yes 💕</button>
+    <button class="no" onclick="alert('No option not allowed 😜')">No 😏</button>
+</div>
 
-<img src="photo.jpg" class="photo">
+<!-- Love Page -->
+<div id="lovePage">
 
-<p class="quote">
-"Believe in yourself — beautiful things are waiting for you 🌸"
-</p>
+    <h1>💞 Only For You 💞</h1>
 
-<p class="quote">
-💌 Good luck for your future 💌
-</p>
+    <!-- Make sure photo name is photo.jpg -->
+    <img src="./photo.jpg" class="photo">
+
+    <div id="poem" style="display:none;">
+
+        <div class="text">Me naa sunu toh gusse me aati h 💕</div>
+        <div class="text">Me sunn lu toh muskurati h 💖</div>
+        <div class="text">Main udaas hoon toh samjati h 🫂</div>
+        <div class="text">Main kafaa hoon toh nahi mujhe manati h 💕</div>
+        <div class="text">Meri naakamiyabiyon par apna haq jatati hai 💞</div>
+        <div class="text">Thodi besuri h par gaa kar sunati h 🤌🏻</div>
+        <div class="text">Main pareshan naa karu toh pareshan ho jati h 💕</div>
+        <div class="text">Itni tillishmani hokar bhi woh mujhe apna pyaar maanti h 🫂💖</div>
+        <div class="text"><b>❤️ Ek ladki h jo mujhe mujhse jyada jaanti h ❤️</b></div>
+
+    </div>
+
+</div>
+
+<script>
+function showLove(){
+    document.getElementById("proposal").style.display="none";
+    document.getElementById("lovePage").style.display="block";
+
+    setTimeout(function(){
+        document.getElementById("poem").style.display="block";
+        animateText();
+    },3000);
+}
+
+function animateText(){
+    let texts = document.querySelectorAll(".text");
+    texts.forEach((el,index)=>{
+        setTimeout(()=>{
+            el.classList.add("show");
+        }, index*800);
+    });
+}
+</script>
 
 </body>
 </html>
