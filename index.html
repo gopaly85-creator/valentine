@@ -6,15 +6,15 @@
 
 <style>
 
-/* Premium Animated Background */
+/* Animated Background */
 body{
     margin:0;
     font-family: Arial, sans-serif;
-    text-align:center;
     background: linear-gradient(-45deg, #ff4e8a, #ff758c, #ff7eb3, #ff9a9e);
     background-size: 400% 400%;
     animation: gradientBG 10s ease infinite;
     overflow-x:hidden;
+    color:white;
 }
 
 @keyframes gradientBG{
@@ -23,13 +23,13 @@ body{
     100%{background-position:0% 50%;}
 }
 
-/* First Page */
+/* Proposal Page */
 #proposal{
+    text-align:center;
     margin-top:120px;
 }
 
 h1{
-    color:white;
     font-size:28px;
     text-shadow:2px 2px 10px rgba(0,0,0,0.3);
 }
@@ -58,18 +58,28 @@ button:hover{
     color:white;
 }
 
-/* Love Section */
+/* Love Page */
 #lovePage{
     display:none;
     padding:40px 20px;
 }
 
+/* Side Layout */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+    max-width:1100px;
+    margin:auto;
+    flex-wrap:wrap;
+}
+
+/* Photo */
 .photo{
-    width:320px;
-    max-width:90%;
+    width:350px;
+    max-width:100%;
     border-radius:20px;
-    margin:25px auto;
-    display:block;
     box-shadow:0 15px 35px rgba(0,0,0,0.4);
     animation:fadeIn 2s;
 }
@@ -79,8 +89,13 @@ button:hover{
     to{opacity:1;}
 }
 
+/* Content */
+.content{
+    max-width:500px;
+    text-align:left;
+}
+
 .text{
-    color:white;
     font-size:20px;
     margin:12px 0;
     opacity:0;
@@ -91,6 +106,38 @@ button:hover{
 .show{
     opacity:1;
     transform:translateY(0);
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:0;
+    font-size:20px;
+    animation:floatUp 5s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+/* Mobile Responsive */
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .content{
+        text-align:center;
+    }
 }
 
 </style>
@@ -108,28 +155,39 @@ button:hover{
 <!-- Love Page -->
 <div id="lovePage">
 
-    <h1>💞 Only For You 💞</h1>
+    <div class="container">
 
-    <!-- Make sure photo name is photo.jpg -->
-    <img src="./photo.jpg" class="photo">
+        <!-- Photo Left -->
+        <img src="./photo.jpg" class="photo">
 
-    <div id="poem" style="display:none;">
+        <!-- Content Right -->
+        <div class="content">
 
-        <div class="text">Me naa sunu toh gusse me aati h 💕</div>
-        <div class="text">Me sunn lu toh muskurati h 💖</div>
-        <div class="text">Main udaas hoon toh samjati h 🫂</div>
-        <div class="text">Main kafaa hoon toh nahi mujhe manati h 💕</div>
-        <div class="text">Meri naakamiyabiyon par apna haq jatati hai 💞</div>
-        <div class="text">Thodi besuri h par gaa kar sunati h 🤌🏻</div>
-        <div class="text">Main pareshan naa karu toh pareshan ho jati h 💕</div>
-        <div class="text">Itni tillishmani hokar bhi woh mujhe apna pyaar maanti h 🫂💖</div>
-        <div class="text"><b>❤️ Ek ladki h jo mujhe mujhse jyada jaanti h ❤️</b></div>
+            <h1>💞 Only For You 💞</h1>
+
+            <div id="poem" style="display:none;">
+
+                <div class="text">Me naa sunu toh gusse me aati h 💕</div>
+                <div class="text">Me sunn lu toh muskurati h 💖</div>
+                <div class="text">Main udaas hoon toh samjati h 🫂</div>
+                <div class="text">Main kafaa hoon toh nahi mujhe manati h 💕</div>
+                <div class="text">Meri naakamiyabiyon par apna haq jatati hai 💞</div>
+                <div class="text">Thodi besuri h par gaa kar sunati h 🤌🏻</div>
+                <div class="text">Main pareshan naa karu toh pareshan ho jati h 💕</div>
+                <div class="text">Itni tillishmani hokar bhi woh mujhe apna pyaar maanti h 🫂💖</div>
+                <div class="text"><b>❤️ Ek ladki h jo mujhe mujhse jyada jaanti h ❤️</b></div>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
 
 <script>
+
+/* Show Love Page */
 function showLove(){
     document.getElementById("proposal").style.display="none";
     document.getElementById("lovePage").style.display="block";
@@ -137,17 +195,40 @@ function showLove(){
     setTimeout(function(){
         document.getElementById("poem").style.display="block";
         animateText();
-    },3000);
+    },2000);
+
+    startHearts();
 }
 
+/* Animate Poem */
 function animateText(){
     let texts = document.querySelectorAll(".text");
     texts.forEach((el,index)=>{
         setTimeout(()=>{
             el.classList.add("show");
-        }, index*800);
+        }, index*700);
     });
 }
+
+/* Floating Hearts */
+function startHearts(){
+    setInterval(function(){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (18 + Math.random()*25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function(){
+            heart.remove();
+        },5000);
+
+    },600);
+}
+
 </script>
 
 </body>
